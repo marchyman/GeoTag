@@ -32,6 +32,9 @@ ExifTool for such updates.  The original image file is not changed.
   updated timestamp will be applied to all selected images. When off the
   difference between original and updated timestamp will be used to adjust
   all selected images matching previous version timestamp updates.
+- Remember the state of the inspector across program launches. When the app
+  is quit with the inspector open the inspector will remain open on the next
+  launch.
 
 ## GeoTag 6.1
 

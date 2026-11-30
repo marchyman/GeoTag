@@ -10,11 +10,11 @@ struct ContentView: View {
     @Environment(\.openWindow) var openWindow
 
     @AppStorage(Self.alternateLayoutKey) var alternateLayout = false
+    @AppStorage(Self.inspectorPresentedKey) var inspectorPresented = false
 
     @State private var sheetType: SheetType?
     @State private var importFiles = false
     @State private var spinnerEnabled = false
-    @State private var inspectorPresented = false
 
     private let testIDs = TestIDs.ContentView.self
 
@@ -108,6 +108,7 @@ struct ContentView: View {
 
 extension ContentView {
     static let alternateLayoutKey = "AlternateLayout"
+    static let inspectorPresentedKey = "InspectorPresented"
 }
 
 #Preview(traits: .store) {
