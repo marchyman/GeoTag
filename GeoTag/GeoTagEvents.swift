@@ -38,7 +38,7 @@ enum GeoTagEvent: Equatable {
     case mainWindowChange(NSWindow?)
     case mostSelectedChanged(ImageData.ID)
     case newThumbnail(Image)
-    case newTimestamp(Date, TimeInterval)
+    case newTimestamp(Date, TimeInterval, Bool)
     case openCommand
     case openFiles([URL])
     case pasteRequest

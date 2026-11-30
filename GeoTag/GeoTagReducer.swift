@@ -115,8 +115,10 @@ struct GeoTagReducer: Reducer, Sendable {
                 newState[id].thumbnail = image
             }
 
-        case .newTimestamp(let date, let adjustment):
-                update(&newState, date: date, adjustment: adjustment)
+        case .newTimestamp(let date, let adjustment, let sameDate):
+                update(&newState, date: date,
+                       adjustment: adjustment,
+                       sameDate: sameDate)
 
         case .openCommand:
             newState.importFiles.toggle()

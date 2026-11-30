@@ -24,6 +24,15 @@ ExifTool for such updates.  The original image file is not changed.
 - Use GeoTag 5.1 if running on macOS Ventura.
 - Those running earlier versions of macOS can use GeoTag version 4.15.
 
+## WIP
+
+### Updates
+
+- Add a toggle to the inspector controlling timestamp updates. When on the
+  updated timestamp will be applied to all selected images. When off the
+  difference between original and updated timestamp will be used to adjust
+  all selected images matching previous version timestamp updates.
+
 ## GeoTag 6.1
 
 ### Updates

@@ -65,17 +65,22 @@ extension GeoTagReducer {
         }
     }
 
-    // adjust the timestamp of all selected images by the given amount
-    // If the image did not have an original timestamp assign the given date
+    // If selected image(s) did not have a date or the adjustment value is zero
+    // assign the given date to the selected image(s). Otherwise adjust the
+    // timestamp of selected image(s) by the adjustment amount.
+    // All adjustment are relative to the original timestamp, not the current
+    // timestamp.
 
     func update(_ state: inout GeoTagState,
-                date: Date, adjustment: TimeInterval) {
+                date: Date, adjustment: TimeInterval, sameDate: Bool) {
         for id in state.selection {
+            let sourceDate = state[id].original == nil ? state[id].metadata
+                                                       : state[id].original!
             let updatedDate: Date
-            if state[id].metadata.dateTimeCreated == nil {
+            if sourceDate.dateTimeCreated == nil || sameDate {
                 updatedDate = date
             } else {
-                let originalDate = state[id].metadata.date(timeZone: state.timeZone)
+                let originalDate = sourceDate.date(timeZone: state.timeZone)
                 updatedDate = Date(timeInterval: adjustment,
                                    since: originalDate)
             }
