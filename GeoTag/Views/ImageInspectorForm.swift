@@ -5,21 +5,16 @@ import UDF
 struct ImageInspectorForm: View {
     var image: ImageData
 
-    let notice: LocalizedStringKey = """
-        Latitude and Longitude updates will not take effect until the \
-        *return* key is pressed when either field is active.
-        """
-
     var body: some View {
         Form {
             Section("Date and Time") {
                 DateTimeSectionView(image: image)
             }
-            Section("Location") {
+            Section("Location (Coordinates)") {
                 LatLonSectionView(image: image)
             }
-            Section("Notice") {
-                Text(notice)
+            Section("Location (City/State/Country)") {
+                CityStateSectionView(image: image)
             }
         }
     }

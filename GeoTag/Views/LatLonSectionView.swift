@@ -39,51 +39,38 @@ struct LatLonSectionView: View {
                     .focused($isFocused)
             }
 
-            LabeledContent("City:") {
-                Text(image.metadata.city ?? "?")
-                    .frame(width: 200, alignment: .leading)
-            }
-
-            LabeledContent("State:") {
-                Text(image.metadata.state ?? "?")
-                    .frame(width: 200, alignment: .leading)
-            }
-
-            LabeledContent("Country:") {
-                Text(image.metadata.country ?? "?")
-                    .frame(width: 200, alignment: .leading)
-            }
-
-            LabeledContent("Country Code:") {
-                Text(image.metadata.countryCode ?? "?")
-                    .frame(width: 200, alignment: .leading)
+            HStack {
+                Spacer()
+                Button(role: .cancel) {
+                    loadCoordinates()
+                }
+                Button(role: .confirm) {
+                    if validateLocation() {
+                        if let latitude, let longitude {
+                            store.send(.locationChanged(Coords(latitude: latitude,
+                                                               longitude: longitude)),
+                                       description: "update location") {
+                                let selected = store.selection
+                                Task {
+                                    let address =
+                                    await ReverseLocationFinder.reverseGeocode(store: store,
+                                                                               id: image.id)
+                                    if let address {
+                                        store.send(.addressChanged(selected, address),
+                                                   undoable: false)
+                                    }
+                                }
+                            }
+                            isFocused = false
+                        }
+                    }
+                }
             }
         }
         .textFieldStyle(.roundedBorder)
         .onExitCommand {
             loadCoordinates()
             isFocused = false
-        }
-        .onSubmit {
-            if validateLocation() {
-                if let latitude, let longitude {
-                    store.send(.locationChanged(Coords(latitude: latitude,
-                                                       longitude: longitude)),
-                               description: "update location") {
-                        let selected = store.selection
-                        Task {
-                            let address =
-                            await ReverseLocationFinder.reverseGeocode(store: store,
-                                                                       id: image.id)
-                            if let address {
-                                store.send(.addressChanged(selected, address),
-                                           undoable: false)
-                            }
-                        }
-                    }
-                    isFocused = false
-                }
-            }
         }
         .onChange(of: coordFormat) {
             loadCoordinates()

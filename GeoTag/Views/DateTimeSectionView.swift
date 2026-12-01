@@ -35,7 +35,6 @@ struct DateTimeSectionView: View {
                 value of "Apply new date to all selected images" toggle.
                 """
             )
-
             Toggle("Apply new date to all selected images:",
                    isOn: $sameDateToggle)
                 .padding([.bottom, .horizontal])
@@ -46,30 +45,31 @@ struct DateTimeSectionView: View {
                 image.  When checked the New Date/Time is applied to each \
                 selected image.
                 """)
-        }
-        .onChange(of: newDate) {
-            if oldDate != newDate {
-                let adjustment = newDate.timeIntervalSince1970 -
-                                 oldDate.timeIntervalSince1970
-                store.send(.newTimestamp(newDate, adjustment, sameDateToggle))
+
+            HStack {
+                Spacer()
+                Button(role: .cancel) {
+                    isFocused = false
+                    newDate = oldDate
+                }
+
+                Button(role: .confirm) {
+                    isFocused = false
+                    if oldDate != newDate {
+                        let adjustment = newDate.timeIntervalSince1970 -
+                                         oldDate.timeIntervalSince1970
+                        store.send(.newTimestamp(newDate, adjustment,
+                                                 sameDateToggle))
+                    }
+                }
             }
-        }
-        .onChange(of: sameDateToggle) {
-            store.send(.newTimestamp(newDate, 0, sameDateToggle))
-            // restore original date when toggle transitions to off
-            if !sameDateToggle {
-                newDate = oldDate
-            }
+
         }
         .onChange(of: isFocused) {
             store.send(.textfieldFocusChanged(isFocused), undoable: false)
         }
         .task(id: image) {
-            if let original = image.original {
-                oldDate = original.date(timeZone: store.timeZone)
-            } else {
-                oldDate = image.metadata.date(timeZone: store.timeZone)
-            }
+            oldDate = image.metadata.date(timeZone: store.timeZone)
             newDate = oldDate
         }
     }

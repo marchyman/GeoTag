@@ -31,7 +31,7 @@ ExifTool for such updates.  The original image file is not changed.
 - Add a toggle to the inspector controlling timestamp updates. When on the
   updated timestamp will be applied to all selected images. When off the
   difference between original and updated timestamp will be used to adjust
-  all selected images matching previous version timestamp updates.
+  all selected images.
 - Remember the state of the inspector across program launches. When the app
   is quit with the inspector open the inspector will remain open on the next
   launch.
