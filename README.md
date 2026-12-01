@@ -36,6 +36,11 @@ ExifTool for such updates.  The original image file is not changed.
   is quit with the inspector open the inspector will remain open on the next
   launch.
 
+### Bug Fixes
+
+- Assign/update address (city/state/country) when assigning locations from
+  a track log.
+
 ## GeoTag 6.1
 
 ### Updates

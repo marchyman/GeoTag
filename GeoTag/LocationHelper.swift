@@ -23,8 +23,9 @@ enum LocationHelper {
                                   extendedTime: Double) -> Task<Void, Never> {
         var locations: [LocationById] = []
         let timeZone = store.timeZone
+        let selected = store.selection
 
-        for id in store.selection {
+        for id in selected {
             locations.append(LocationById(id: id,
                                           timestamp: store[id]
                                             .metadata
@@ -37,6 +38,15 @@ enum LocationHelper {
                                                         tracks: store.gpxTracks)
             store.send(.locationFromTrack(updatedLocations),
                                           description: "location from tracks")
+            for id in updatedLocations.map(\.id) {
+                let address =
+                    await ReverseLocationFinder.reverseGeocode(store: store,
+                                                               id: id)
+                    if let address {
+                        store.send(.addressChanged(selected, address),
+                                   undoable: false)
+                    }
+            }
         }
         return task
     }
