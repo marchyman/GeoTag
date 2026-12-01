@@ -45,26 +45,25 @@ struct LatLonSectionView: View {
                     loadCoordinates()
                 }
                 Button(role: .confirm) {
-                    if validateLocation() {
-                        if let latitude, let longitude {
-                            store.send(.locationChanged(Coords(latitude: latitude,
-                                                               longitude: longitude)),
-                                       description: "update location") {
-                                let selected = store.selection
-                                Task {
-                                    let address =
-                                    await ReverseLocationFinder.reverseGeocode(store: store,
-                                                                               id: image.id)
-                                    if let address {
-                                        store.send(.addressChanged(selected, address),
-                                                   undoable: false)
-                                    }
+                    if let latitude, let longitude {
+                        store.send(.locationChanged(Coords(latitude: latitude,
+                                                           longitude: longitude)),
+                                   description: "update location") {
+                            let selected = store.selection
+                            Task {
+                                let address =
+                                await ReverseLocationFinder.reverseGeocode(store: store,
+                                                                           id: image.id)
+                                if let address {
+                                    store.send(.addressChanged(selected, address),
+                                               undoable: false)
                                 }
                             }
-                            isFocused = false
                         }
+                        isFocused = false
                     }
                 }
+                .disabled(!validateLocation())
             }
         }
         .textFieldStyle(.roundedBorder)
