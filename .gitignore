@@ -3,6 +3,7 @@
 .test.out
 .dap
 
+foo
 notes
 tags
 buildServer.json
