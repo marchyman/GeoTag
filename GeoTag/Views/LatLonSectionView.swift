@@ -16,6 +16,8 @@ struct LatLonSectionView: View {
 
     @AppStorage(Coords.coordFormatKey) var coordFormat: CoordFormat = .deg
 
+    private let testIDs = TestIDs.LatLonSectionView.self
+
     // notice the bogus "focused" value given to .focusedValue. I need a non
     // empty string to enable cut/copy/paste/select all and this was an
     // easy way to do it with a side effect of the menu commands being
@@ -64,6 +66,7 @@ struct LatLonSectionView: View {
                     }
                 }
                 .disabled(!validateLocation())
+                .accessibilityIdentifier(testIDs.doneButtonViewID)
             }
         }
         .textFieldStyle(.roundedBorder)

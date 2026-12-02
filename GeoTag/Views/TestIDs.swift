@@ -54,4 +54,8 @@ enum TestIDs {
         static let latitudeID = "LatitudeView.text.latitude"
         static let longitudeID = "LongitudeView.text.longitude"
     }
+
+    enum LatLonSectionView {
+        static let doneButtonViewID = "LatLonSectionView.view.doneButtonView"
+    }
 }

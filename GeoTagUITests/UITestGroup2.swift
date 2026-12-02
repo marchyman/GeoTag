@@ -48,6 +48,7 @@ final class UITestGroup2: XCTestCase {
 
     func testBContextMenuView() async throws {
         let app = XCUIApplication()
+        app.launchArguments.append("-UIINIT")
         app.launchArguments.append("-NOBACKUP")
         app.activate()
         var testImageFolder = ""
@@ -77,7 +78,9 @@ final class UITestGroup2: XCTestCase {
         app.typeText("37.345")
         longitude.click()
         app.typeText("-121.234")
-        app.typeKey(.enter, modifierFlags: [])
+        let doneButton = TestHelper.element(app, matching: TestIDs.LatLonSectionView.doneButtonViewID)
+        XCTAssert(doneButton.exists)
+        doneButton.click()
         // snapshot window with inspector once the map settles
         XCTAssert(TestHelper.element(app, matching: TestIDs.ContentView.mapSearchViewID)
                             .waitForExistence(timeout: 0.300))
