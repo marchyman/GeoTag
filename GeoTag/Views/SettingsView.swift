@@ -270,6 +270,8 @@ extension SettingsView {
         @AppStorage(Self.addTagsKey) var addTags = false
         @AppStorage(Self.finderTagKey) var finderTag = "GeoTag"
         @AppStorage(Self.gpsStatusKey) var gpsStatus = false
+        @AppStorage(ContentView.alternateLayoutKey) var alternateLayout = false
+        @AppStorage(ContentView.inspectorPresentedKey) var inspectorPresented = false
 
         doNotBackup = false
         savedBookmark = Data()
@@ -284,6 +286,8 @@ extension SettingsView {
         addTags = false
         finderTag = "GeoTag"
         gpsStatus = false
+        alternateLayout = false
+        inspectorPresented = false
     }
 }
 

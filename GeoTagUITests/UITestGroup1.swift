@@ -37,6 +37,7 @@ final class UITestGroup1: XCTestCase {
 
     func testBInspectorOpens() throws {
         let app = XCUIApplication()
+        app.launchArguments.append("-UIINIT")
         app.launchArguments.append("-NOBACKUP")
         app.activate()
         XCTAssert(TestHelper.element(app, matching: testIDs.mapSearchViewID).waitForExistence(timeout: 0.300))

@@ -197,7 +197,7 @@ extension ReducerTests {
         let oldDate = store[id].metadata.date()
         let adjustment: TimeInterval = 60 * 60
         let newDate = oldDate.addingTimeInterval(adjustment)
-        store.send(.newTimestamp(newDate, adjustment))
+        store.send(.newTimestamp(newDate, adjustment, false))
         #expect(store[id].metadata.date() == newDate)
         #expect(store[id2].metadata.date() == newDate)
         #expect(store.unsavedChanges)
